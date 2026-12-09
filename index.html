@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정하성 (하바오) | 필드를 누비는 미래의 의료인</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            800: '#115e59',
+                            900: '#0f172a',
+                        },
+                        pitch: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스크롤바 및 미세 애니메이션 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 4px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(#14b8a6 0.75px, transparent 0.75px), radial-gradient(#10b981 0.75px, #0f172a 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-medical-500 selection:text-white">
+
+    <!-- 상단 네비게이션 바 -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 로고 영역 -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform">🐼</span>
+                    <span class="font-bold text-lg tracking-tight text-slate-900">정하성 <span class="text-medical-600 font-semibold">| 하바오</span></span>
+                </a>
+                
+                <!-- 데스크톱 메뉴 -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-medical-600 transition-colors">소개 & 키워드</a>
+                    <a href="#balance" class="hover:text-medical-600 transition-colors">하바오 밸런스</a>
+                    <a href="#vision" class="hover:text-medical-600 transition-colors">비전 로드맵</a>
+                    <a href="#cheer" class="hover:text-medical-600 transition-colors">미래 응원 메시지</a>
+                </div>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-medical-50 text-slate-700 font-medium">소개 & 키워드</a>
+            <a href="#balance" class="block py-2 px-3 rounded-lg hover:bg-medical-50 text-slate-700 font-medium">하바오 밸런스</a>
+            <a href="#vision" class="block py-2 px-3 rounded-lg hover:bg-medical-50 text-slate-700 font-medium">비전 로드맵</a>
+            <a href="#cheer" class="block py-2 px-3 rounded-lg hover:bg-medical-50 text-slate-700 font-medium">미래 응원 메시지</a>
+        </div>
+    </nav>
+
+    <!-- 1. 히어로 섹션 -->
+    <header class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-pattern text-white overflow-hidden">
+        <!-- 배경 장식용 그라데이션 블러 -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-medical-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-pitch-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- 왼쪽 텍스트 소개 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-sm font-medium text-medical-100 backdrop-blur-sm">
+                        <span>🎓 고등학교 2학년</span>
+                        <span class="text-white/40">|</span>
+                        <span class="text-pitch-400 font-semibold">Future Medical Professional</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        필드를 누비는 열정으로,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-500 via-teal-300 to-pitch-400">
+                            생명을 지키는 내일
+                        </span>을 그립니다.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        안녕하세요! 친구들 사이에서는 친근하고 듬직한 판다 <strong class="text-white font-semibold">'하바오'</strong>로 불리는 고등학교 2학년 <strong class="text-white font-semibold">정하성</strong>입니다. 그라운드 위에서 배운 팀워크와 강인한 체력을 바탕으로, 아픈 이들의 곁을 지키는 따뜻한 의료인을 꿈꿉니다.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#about" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-medical-600 to-pitch-600 hover:from-medical-500 hover:to-pitch-500 text-white font-bold shadow-lg shadow-medical-500/25 transition-all transform hover:-translate-y-0.5">
+                            하바오 자세히 보기 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#cheer" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold backdrop-blur-sm transition-all">
+                            응원 메시지 남기기 💌
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 프로필 카드 (하바오 아이덴티티) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative animate-float">
+                        <!-- 상단 뱃지 -->
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="px-3 py-1 rounded-full bg-pitch-500/20 text-pitch-400 text-xs font-bold tracking-wider uppercase">
+                                PLAYER & DREAMER
+                            </span>
+                            <span class="text-slate-400 text-xs font-mono">ID: HASEONG-02</span>
+                        </div>
+
+                        <!-- 캐릭터 아바타 영역 (SVG 판다 + 청진기/축구 테마) -->
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-medical-500 to-pitch-400 p-1 mb-4 shadow-lg">
+                                <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center relative">
+                                    <!-- 커스텀 하바오 판다 SVG -->
+                                    <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                        <!-- 판다 귀 -->
+                                        <circle cx="26" cy="28" r="12" fill="#1e293b"/>
+                                        <circle cx="74" cy="28" r="12" fill="#1e293b"/>
+                                        <!-- 판다 얼굴 -->
+                                        <circle cx="50" cy="54" r="34" fill="#ffffff"/>
+                                        <!-- 눈 패치 -->
+                                        <ellipse cx="37" cy="48" rx="9" ry="7" transform="rotate(-20 37 48)" fill="#1e293b"/>
+                                        <ellipse cx="63" cy="48" rx="9" ry="7" transform="rotate(20 63 48)" fill="#1e293b"/>
+                                        <!-- 반짝이는 눈 -->
+                                        <circle cx="38" cy="47" r="2.5" fill="#ffffff"/>
+                                        <circle cx="62" cy="47" r="2.5" fill="#ffffff"/>
+                                        <!-- 코 & 미소 -->
+                                        <ellipse cx="50" cy="58" rx="4.5" ry="3" fill="#1e293b"/>
+                                        <path d="M 43 64 Q 50 70 57 64" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                        <!-- 볼터치 -->
+                                        <circle cx="30" cy="60" r="4" fill="#fda4af" opacity="0.7"/>
+                                        <circle cx="70" cy="60" r="4" fill="#fda4af" opacity="0.7"/>
+                                    </svg>
+                                    <!-- 의료 십자가 뱃지 -->
+                                    <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-medical-500 border-2 border-slate-900 flex items-center justify-center text-white text-xs shadow">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h2 class="text-2xl font-bold text-white">정하성 <span class="text-base font-normal text-medical-400">(하바오)</span></h2>
+                            <p class="text-sm text-slate-400 mt-1">High School Sophomore (고2)</p>
+
+                            <!-- 핵심 스탯 요약 -->
+                            <div class="w-full grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-slate-700/80">
+                                <div class="bg-slate-900/60 p-3 rounded-2xl">
+                                    <div class="text-xl mb-1">🐼</div>
+                                    <div class="text-xs text-slate-400">별명</div>
+                                    <div class="text-sm font-bold text-white">하바오</div>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-2xl">
+                                    <div class="text-xl mb-1">⚽</div>
+                                    <div class="text-xs text-slate-400">취미/열정</div>
+                                    <div class="text-sm font-bold text-pitch-400">축구</div>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-2xl">
+                                    <div class="text-xl mb-1">🩺</div>
+                                    <div class="text-xs text-slate-400">진로 목표</div>
+                                    <div class="text-sm font-bold text-medical-400">의료계</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 나를 나타내는 3가지 키워드 (인터랙티브 탭 & 상세 카드) -->
+    <section id="about" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-medical-600 font-bold text-sm tracking-wider uppercase">IDENTITY KEYWORDS</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">나를 나타내는 3가지 키워드</h2>
+            <p class="text-slate-600 mt-3">각 키워드를 클릭해 정하성이라는 사람의 다채로운 매력을 확인해 보세요.</p>
+        </div>
+
+        <!-- 인터랙티브 탭 버튼 -->
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10" role="tablist">
+            <button onclick="selectKeyword('habao')" id="tab-habao" class="keyword-tab active px-6 py-3.5 rounded-2xl font-bold text-base flex items-center space-x-2 transition-all shadow-md bg-slate-900 text-white">
+                <span class="text-xl">🐼</span>
+                <span>하바오 (친화력 & 듬직함)</span>
+            </button>
+            <button onclick="selectKeyword('soccer')" id="tab-soccer" class="keyword-tab px-6 py-3.5 rounded-2xl font-bold text-base flex items-center space-x-2 transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <span class="text-xl">⚽</span>
+                <span>축구 (팀워크 & 에너지)</span>
+            </button>
+            <button onclick="selectKeyword('medical')" id="tab-medical" class="keyword-tab px-6 py-3.5 rounded-2xl font-bold text-base flex items-center space-x-2 transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <span class="text-xl">🩺</span>
+                <span>의료계의 꿈 (헌신 & 탐구)</span>
+            </button>
+        </div>
+
+        <!-- 키워드 상세 콘텐츠 디스플레이 박스 -->
+        <div id="keyword-display" class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-100 transition-all duration-300">
+            <!-- JS로 동적 렌더링 -->
+        </div>
+    </section>
+
+    <!-- 3. 하바오의 에너지 & 관심사 밸런스 시각화 -->
+    <section id="balance" class="py-20 bg-slate-100/80 border-y border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- 왼쪽 설명 -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-pitch-600 font-bold text-sm tracking-wider uppercase">DAILY ENERGY & FOCUS</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900">하성(하바오)의<br>하루 에너지 밸런스</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        고등학생으로서 학업에 집중하는 시간과 그라운드에서 땀 흘리는 시간, 그리고 친구들과 웃고 소통하는 시간은 저를 성장시키는 가장 큰 원동력입니다.
+                    </p>
+                    
+                    <!-- 모드 전환 스위치 (평일 학업 모드 vs 주말 축구 모드) -->
+                    <div class="pt-2">
+                        <p class="text-xs font-semibold text-slate-500 mb-2">하바오의 모드 전환해보기:</p>
+                        <div class="inline-flex rounded-xl bg-slate-200 p-1">
+                            <button onclick="updateBalance('weekday')" id="btn-weekday" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-medical-700 shadow transition-all">
+                                📚 평일 (학업 & 탐구 집중)
+                            </button>
+                            <button onclick="updateBalance('weekend')" id="btn-weekend" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                ⚽ 주말 (필드 위 열정 폭발)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 프로그레스 바 & 지표 카드 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <h3 id="balance-title" class="font-bold text-lg text-slate-800">📚 평일 하바오의 에너지 분배</h3>
+                        <span id="balance-badge" class="px-3 py-1 rounded-full bg-medical-50 text-medical-600 text-xs font-bold">균형 잡힌 성장기</span>
+                    </div>
+
+                    <!-- 바 1: 생명과학 & 학업 탐구 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span class="text-slate-700">🔬 생명과학 & 의료 진로 학업</span>
+                            <span id="val-study" class="text-medical-600 font-bold">45%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="bar-study" class="h-full bg-gradient-to-r from-medical-500 to-teal-400 rounded-full transition-all duration-700" style="width: 45%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 바 2: 축구 & 체력 단련 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span class="text-slate-700">⚽ 축구 훈련 & 체력 관리</span>
+                            <span id="val-soccer" class="text-pitch-600 font-bold">30%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="bar-soccer" class="h-full bg-gradient-to-r from-pitch-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 30%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 바 3: 하바오 친화력 & 교우 관계 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span class="text-slate-700">🐼 하바오 소통 & 긍정 에너지 나눔</span>
+                            <span id="val-social" class="text-amber-600 font-bold">25%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="bar-social" class="h-full bg-gradient-to-r from-amber-400 to-orange-400 rounded-full transition-all duration-700" style="width: 25%"></div>
+                        </div>
+                    </div>
+
+                    <p id="balance-comment" class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                        💡 "수업 시간에는 미래 의료인을 꿈꾸며 과학 원리를 탐구하고, 방과 후에는 친구들과 공을 차며 스트레스를 날립니다!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 비전 로드맵 (축구의 팀워크와 의료계의 헌신이 만나는 지점) -->
+    <section id="vision" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-medical-600 font-bold text-sm tracking-wider uppercase">VISION ROADMAP</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">팀워크에서 헌신으로 이어지는 길</h2>
+            <p class="text-slate-600 mt-3">축구장에서 배운 '동료를 위한 이타심'은 의료 현장에서 '환자를 위한 헌신'으로 이어집니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <!-- 연결선 (데스크톱 전용) -->
+            <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-1 bg-gradient-to-r from-pitch-400 via-medical-500 to-blue-600 -z-10 rounded-full"></div>
+
+            <!-- Step 1 -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 relative hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 rounded-2xl bg-pitch-500 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6">
+                    01
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-pitch-50 text-pitch-600 text-xs font-bold mb-2">현재 · 고등학교 2학년</span>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">기초 체력과 탐구 역량 다지기</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    생명과학과 화학 등 기초 과학 학업에 매진하며, 축구 동아리 및 교내 활동을 통해 어떤 상황에서도 흔들리지 않는 체력과 협동심을 기르고 있습니다.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 relative hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 rounded-2xl bg-medical-600 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6">
+                    02
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-medical-50 text-medical-600 text-xs font-bold mb-2">도약 · 의학/보건 계열 진학</span>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">전문 지식과 임상 역량 습득</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    목표하는 의료·보건 계열 대학에 진학하여 인체의 신비와 의학 지식을 깊이 있게 배우고, 의료 봉사 활동을 통해 현장의 온기를 경험하겠습니다.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 relative hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6">
+                    03
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold mb-2">미래 · 신뢰받는 의료인</span>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">생명을 살리는 따뜻한 '하바오'</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    정확한 판단력과 빠른 실행력, 그리고 환자의 마음을 먼저 어루만지는 친근함으로 의료진과 환자 모두에게 신뢰받는 의료인이 되겠습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 미래의 나에게 / 하바오에게 보내는 응원 메시지 (인터랙티브 방명록) -->
+    <section id="cheer" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-pitch-400 font-bold text-sm tracking-wider uppercase">TIME CAPSULE & CHEER</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">미래의 하성(하바오)에게 보내는 응원 💌</h2>
+                <p class="text-slate-400 mt-3">미래의 나 자신에게 다짐을 남기거나, 하바오의 꿈을 응원하는 메시지를 작성해 보세요!</p>
+            </div>
+
+            <!-- 메시지 입력 폼 -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8">
+                <form id="cheer-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="sender-name" class="block text-xs font-semibold text-slate-400 mb-1.5">보내는 사람</label>
+                            <input type="text" id="sender-name" placeholder="예: 고2 정하성 / 친구 OO" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-medical-500 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="cheer-tag" class="block text-xs font-semibold text-slate-400 mb-1.5">응원 테마 선택</label>
+                            <select id="cheer-tag" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-medical-500 text-sm">
+                                <option value="🩺 미래 의료인 응원">🩺 미래의 멋진 의료인이 될 하성에게</option>
+                                <option value="⚽ 축구 열정 응원">⚽ 그라운드의 에이스 하바오 화이팅!</option>
+                                <option value="🐼 고2 수험생활 다짐">🐼 지치지 않는 하바오의 고2 생활 응원</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cheer-text" class="block text-xs font-semibold text-slate-400 mb-1.5">메시지 내용</label>
+                        <textarea id="cheer-text" rows="3" placeholder="지금 흘리는 땀방울이 훗날 누군가의 생명을 지키는 큰 힘이 될 거야!" required
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-medical-500 text-sm"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-medical-500 to-pitch-500 hover:from-medical-400 hover:to-pitch-400 text-slate-950 font-extrabold text-sm shadow-lg transition-all transform hover:-translate-y-0.5">
+                            응원 메시지 등록하기 ✨
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 등록된 메시지 카드 목록 -->
+            <div id="cheer-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 기본 메시지 & 사용자 추가 메시지 렌더링 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl">🐼</span>
+                <span class="font-bold text-white">정하성 (하바오)</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-xs">고등학교 2학년 · 미래 의료인 포트폴리오</span>
+            </div>
+            <p class="text-xs text-slate-500">
+                &copy; 2026 Jeong Ha-seong (Habao). Passion on the Pitch, Dedication in Medicine.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 토스트 알림 박스 (alert 대신 사용) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-medical-600 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-semibold">
+            <i class="fas fa-check-circle text-lg"></i>
+            <span id="toast-message">메시지가 등록되었습니다!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript 로직 -->
+    <script>
+        // 1. 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 모바일 메뉴 링크 클릭 시 자동 닫힘
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. '나를 나타내는 3가지 키워드' 데이터 및 탭 제어
+        const keywordData = {
+            habao: {
+                emoji: '🐼',
+                badge: 'NICKNAME & PERSONALITY',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                title: '친근하고 듬직한 우리 반의 에너지, "하바오"',
+                description: '친구들이 붙여준 애칭 "하바오"에는 판다처럼 귀엽고 다가가기 쉬운 친화력, 그리고 어려운 순간에도 곁을 지켜주는 듬직함이 담겨 있습니다. 주변 사람들에게 긍정적인 에너지를 전하고, 대화를 통해 갈등을 부드럽게 풀어가는 소통 능력이 저의 가장 큰 강점입니다.',
+                points: [
+                    { icon: 'fa-smile-beam', title: '긍정 마인드', desc: '힘든 학업과 훈련 속에서도 웃음을 잃지 않는 밝은 에너지' },
+                    { icon: 'fa-hands-helping', title: '경청과 공감', desc: '친구들의 고민을 진심으로 들어주고 마음을 나누는 따뜻한 태도' },
+                    { icon: 'fa-shield-alt', title: '듬직한 신뢰감', desc: '맡은 역할은 끝까지 책임지고 완수하는 성실함' }
+                ]
+            },
+            soccer: {
+                emoji: '⚽',
+                badge: 'PASSION & TEAMWORK',
+                badgeColor: 'bg-pitch-100 text-pitch-800',
+                title: '그라운드 위에서 배우는 팀워크와 끈기, "축구"',
+                description: '축구는 저에게 단순한 취미 그 이상입니다. 90분 동안 동료들과 호흡을 맞추며 하나의 목표를 향해 달리는 과정 속에서, 나 혼자 빛나는 것보다 팀 전체를 살리는 패스의 가치를 배웠습니다. 끝까지 포기하지 않는 강인한 체력과 집중력은 저의 든든한 무기입니다.',
+                points: [
+                    { icon: 'fa-users', title: '완벽한 팀워크', desc: '혼자가 아닌 함께할 때 더 큰 시너지가 난다는 믿음' },
+                    { icon: 'fa-running', title: '지치지 않는 체력', desc: '꾸준한 운동으로 다져진 건강한 신체와 강한 정신력' },
+                    { icon: 'fa-bolt', title: '순간 판단력', desc: '빠르게 변하는 경기 흐름을 읽고 최선의 선택을 내리는 집중력' }
+                ]
+            },
+            medical: {
+                emoji: '🩺',
+                badge: 'FUTURE CAREER & DREAM',
+                badgeColor: 'bg-medical-100 text-medical-800',
+                title: '생명을 존중하고 사람을 살리는 길, "의료계의 꿈"',
+                description: '아픈 사람들의 고통에 깊이 공감하고, 과학적 지식과 따뜻한 마음으로 치유를 돕는 의료인을 꿈꾸고 있습니다. 고등학교 2학년인 지금, 생명과학 탐구와 봉사활동을 통해 미래 의료인으로서 갖춰야 할 윤리 의식과 전문성의 기초를 차근차근 쌓아가고 있습니다.',
+                points: [
+                    { icon: 'fa-heartbeat', title: '생명 존중 정신', desc: '모든 생명의 소중함을 최우선으로 여기는 사명감' },
+                    { icon: 'fa-microscope', title: '과학적 탐구심', desc: '인체와 질병의 원리를 깊이 있게 파고드는 학구열' },
+                    { icon: 'fa-hand-holding-heart', title: '환자 중심의 헌신', desc: '치료 그 이상으로 환자의 마음까지 위로하는 소통 능력' }
+                ]
+            }
+        };
+
+        function selectKeyword(key) {
+            const data = keywordData[key];
+            const display = document.getElementById('keyword-display');
+            
+            // 탭 버튼 스타일 업데이트
+            document.querySelectorAll('.keyword-tab').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            const activeBtn = document.getElementById(`tab-${key}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-md');
+
+            // 콘텐츠 HTML 생성
+            const pointsHTML = data.points.map(p => `
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-medical-600 mb-3">
+                        <i class="fas ${p.icon}"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-1">${p.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+                </div>
+            `).join('');
+
+            display.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-slate-100 flex items-center justify-center text-5xl sm:text-6xl shrink-0 shadow-inner">
+                        ${data.emoji}
+                    </div>
+                    <div class="space-y-4 flex-1">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${data.badgeColor}">
+                            ${data.badge}
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${data.title}</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            ${data.description}
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            ${pointsHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. 하루 에너지 밸런스 모드 전환 로직
+        const balanceModes = {
+            weekday: {
+                title: '📚 평일 하바오의 에너지 분배',
+                badge: '균형 잡힌 성장기',
+                study: 45,
+                soccer: 30,
+                social: 25,
+                comment: '💡 "수업 시간에는 미래 의료인을 꿈꾸며 과학 원리를 탐구하고, 방과 후에는 친구들과 공을 차며 스트레스를 날립니다!"'
+            },
+            weekend: {
+                title: '⚽ 주말 하바오의 에너지 분배',
+                badge: '필드 위 에너자이저',
+                study: 25,
+                soccer: 50,
+                social: 25,
+                comment: '🔥 "주말에는 그라운드를 마음껏 달리며 체력을 키우고, 친구들과 함께 땀 흘리며 팀워크를 다집니다!"'
+            }
+        };
+
+        function updateBalance(mode) {
+            const data = balanceModes[mode];
+            const btnWeekday = document.getElementById('btn-weekday');
+            const btnWeekend = document.getElementById('btn-weekend');
+
+            if (mode === 'weekday') {
+                btnWeekday.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-medical-700 shadow transition-all';
+                btnWeekend.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                btnWeekend.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-pitch-700 shadow transition-all';
+                btnWeekday.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+            }
+
+            document.getElementById('balance-title').textContent = data.title;
+            document.getElementById('balance-badge').textContent = data.badge;
+            
+            document.getElementById('val-study').textContent = `${data.study}%`;
+            document.getElementById('bar-study').style.width = `${data.study}%`;
+            
+            document.getElementById('val-soccer').textContent = `${data.soccer}%`;
+            document.getElementById('bar-soccer').style.width = `${data.soccer}%`;
+            
+            document.getElementById('val-social').textContent = `${data.social}%`;
+            document.getElementById('bar-social').style.width = `${data.social}%`;
+            
+            document.getElementById('balance-comment').textContent = data.comment;
+        }
+
+        // 4. 미래 응원 메시지 (로컬 스토리지 연동 및 초기화)
+        const defaultMessages = [
+            {
+                sender: '고2 정하성 (하바오)',
+                tag: '🩺 미래 의료인 응원',
+                text: '지금 책상 앞에서 고민하고 운동장에서 땀 흘리는 모든 순간이 훗날 환자들에게 신뢰받는 의료인이 되는 밑거름이 될 거야. 끝까지 파이팅!',
+                date: '2026.12.09'
+            },
+            {
+                sender: '하바오의 단짝 친구들',
+                tag: '⚽ 축구 열정 응원',
+                text: '우리 반 분위기 메이커 하바오! 축구할 때처럼 지치지 않는 체력과 열정이면 무슨 꿈이든 꼭 이룰 거라 믿어!',
+                date: '2026.12.09'
+            }
+        ];
+
+        function loadMessages() {
+            let messages = [];
+            try {
+                const saved = localStorage.getItem('habao_cheers');
+                messages = saved ? JSON.parse(saved) : defaultMessages;
+            } catch (e) {
+                messages = defaultMessages;
+            }
+
+            const listContainer = document.getElementById('cheer-list');
+            listContainer.innerHTML = messages.map(msg => `
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between hover:border-medical-500/50 transition-colors">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="px-2.5 py-1 rounded-full bg-medical-500/20 text-medical-300 text-xs font-semibold">
+                                ${escapeHTML(msg.tag)}
+                            </span>
+                            <span class="text-xs text-slate-500">${escapeHTML(msg.date)}</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed mb-4">"${escapeHTML(msg.text)}"</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-400 border-t border-slate-700/50 pt-3">
+                        <span>🐼</span>
+                        <span>From. ${escapeHTML(msg.sender)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // XSS 방지를 위한 간단한 이스케이프 함수
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // 토스트 알림 표시 함수
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 폼 제출 이벤트 처리
+        document.getElementById('cheer-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const sender = document.getElementById('sender-name').value.trim();
+            const tag = document.getElementById('cheer-tag').value;
+            const text = document.getElementById('cheer-text').value.trim();
+
+            if (!sender || !text) return;
+
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+            const newMsg = { sender, tag, text, date: dateStr };
+
+            try {
+                const saved = localStorage.getItem('habao_cheers');
+                const messages = saved ? JSON.parse(saved) : [...defaultMessages];
+                messages.unshift(newMsg);
+                localStorage.setItem('habao_cheers', JSON.stringify(messages));
+            } catch (err) {
+                console.error('저장 중 오류 발생:', err);
+            }
+
+            this.reset();
+            loadMessages();
+            showToast('미래의 하바오에게 응원 메시지가 전달되었습니다! 💌');
+        });
+
+        // 페이지 로드 시 초기 렌더링 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            selectKeyword('habao');
+            loadMessages();
+        });
+    </script>
+</body>
+</html>
